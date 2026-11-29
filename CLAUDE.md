@@ -114,6 +114,7 @@ Embedded SQLite database with indexes optimized for daily time-series filtering 
   - `16:50 UTC` (22:20 IST)
 - Command: `python collector.py --pr auto`
 - Workflow commits `data/hightrack.db` directly and pushes to both `main` and `master` branches.
+  - Uses `fetch-depth: 0` and `git push --atomic`. With a shallow checkout, `master` falling one commit behind (2026-11-20) made every later push to it fail with `fetch first`.
 - Pushes trigger automatic redeployment on Streamlit Community Cloud within 1-2 minutes.
 
 ### Holidays / No-Session Days

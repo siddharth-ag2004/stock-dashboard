@@ -22,6 +22,9 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          # Full history so master can be fast-forwarded even if it falls behind.
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -46,5 +49,4 @@ jobs:
           fi
           git commit -m "Auto-update: Daily NSE 52-week high data"
           # Streamlit Cloud deploys from master; keep it synchronized with main.
-          git push origin HEAD:main
-          git push origin HEAD:master
+          git push --atomic origin HEAD:main HEAD:master
